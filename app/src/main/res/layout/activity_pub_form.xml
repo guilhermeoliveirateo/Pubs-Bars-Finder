@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -34,14 +34,16 @@
 
                 <CheckBox
                     android:id="@+id/favouriteCheckBox"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:button="@drawable/selector_favourite"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginVertical="-12dp"
+                    android:layout_marginEnd="-12dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:button="@null"
                     android:contentDescription="@string/label_favourite"
-                    android:minWidth="0dp"
-                    android:minHeight="0dp"
-                    app:buttonTint="@color/accent"
-                    app:useMaterialThemeColors="false"/>
+                    android:drawableStart="@drawable/selector_favourite"
+                    android:drawableTint="@color/accent"
+                    android:paddingStart="12dp"/>
 
             </LinearLayout>
 
@@ -60,12 +62,15 @@
                 android:layout_height="52dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/bg_field"
+                android:maxLength="@integer/max_title_length"
                 android:hint="@string/hint_title_input"
                 android:importantForAutofill="no"
                 android:inputType="textCapWords"
                 android:paddingHorizontal="14dp"
                 android:textColor="@color/text_primary"
-                android:textSize="16sp"/>
+                android:textColorHint="@color/text_secondary"
+                android:textSize="16sp"
+                tools:ignore="LabelFor"/>
 
             <TextView
                 android:id="@+id/titleError"
@@ -93,13 +98,16 @@
                 android:layout_marginTop="6dp"
                 android:background="@drawable/bg_field"
                 android:gravity="top|start"
+                android:maxLength="@integer/max_description_length"
                 android:hint="@string/hint_description_input"
                 android:importantForAutofill="no"
                 android:inputType="textCapSentences|textMultiLine"
                 android:paddingHorizontal="14dp"
                 android:paddingVertical="14dp"
                 android:textColor="@color/text_primary"
-                android:textSize="16sp"/>
+                android:textColorHint="@color/text_secondary"
+                android:textSize="16sp"
+                tools:ignore="LabelFor"/>
 
             <TextView
                 style="@style/Widget.PubsBarsFinder.SectionTitle"
@@ -230,6 +238,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
                 <LinearLayout
@@ -258,7 +267,9 @@
                         android:inputType="numberDecimal|numberSigned"
                         android:paddingHorizontal="14dp"
                         android:textColor="@color/text_primary"
-                        android:textSize="16sp"/>
+                        android:textColorHint="@color/text_secondary"
+                        android:textSize="16sp"
+                        tools:ignore="LabelFor"/>
 
                     <TextView
                         android:id="@+id/latitudeError"
@@ -297,7 +308,9 @@
                         android:inputType="numberDecimal|numberSigned"
                         android:paddingHorizontal="14dp"
                         android:textColor="@color/text_primary"
-                        android:textSize="16sp"/>
+                        android:textColorHint="@color/text_secondary"
+                        android:textSize="16sp"
+                        tools:ignore="LabelFor"/>
 
                     <TextView
                         android:id="@+id/longitudeError"

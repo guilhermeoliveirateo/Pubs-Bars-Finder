@@ -79,6 +79,9 @@ class PubFormActivity : AppCompatActivity(), PubFormView {
         val pubId = intent.getLongExtra(EXTRA_PUB_ID, -1L).takeIf { it != -1L }
         presenter = PubFormPresenter(this, (application as MainApp).pubs, pubId)
         presenter.onCreate()
+        savedInstanceState?.let {
+            presenter.onRestoreState(it.getString(STATE_IMAGE_URI), it.getBoolean(STATE_HAS_TRIED_TO_SAVE))
+        }
 
         binding.cancelButton.setOnClickListener { presenter.onCancelClicked() }
         binding.saveButton.setOnClickListener {
@@ -106,6 +109,12 @@ class PubFormActivity : AppCompatActivity(), PubFormView {
     override fun onSupportNavigateUp(): Boolean {
         finish()
         return true
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_IMAGE_URI, presenter.imageUri)
+        outState.putBoolean(STATE_HAS_TRIED_TO_SAVE, presenter.hasTriedToSave)
     }
 
     override fun showPub(pub: PubModel) {
@@ -192,5 +201,7 @@ class PubFormActivity : AppCompatActivity(), PubFormView {
 
     companion object {
         const val EXTRA_PUB_ID = "pub_id"
+        private const val STATE_IMAGE_URI = "state_image_uri"
+        private const val STATE_HAS_TRIED_TO_SAVE = "state_has_tried_to_save"
     }
 }

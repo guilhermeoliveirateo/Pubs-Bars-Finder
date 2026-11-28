@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.INTERNET"/>
 
     <application
         android:name=".MainApp"
@@ -15,29 +15,29 @@
         android:theme="@style/Theme.PubsBarsFinder">
         <activity
             android:name=".views.PubDetailsActivity"
-            android:exported="false" />
+            android:exported="false"/>
         <activity
             android:name=".views.PubsMapActivity"
-            android:exported="false" />
+            android:exported="false"/>
         <activity
             android:name=".views.MapPickerActivity"
-            android:exported="false" />
+            android:exported="false"/>
         <activity
             android:name=".views.SplashActivity"
             android:exported="true"
             android:theme="@style/Theme.PubsBarsFinder.Splash">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+                <action android:name="android.intent.action.MAIN"/>
 
-                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
         <activity
             android:name=".views.PubFormActivity"
-            android:exported="false" />
+            android:exported="false"/>
         <activity
             android:name=".views.MainActivity"
-            android:exported="false" />
+            android:exported="false"/>
     </application>
 
 </manifest>

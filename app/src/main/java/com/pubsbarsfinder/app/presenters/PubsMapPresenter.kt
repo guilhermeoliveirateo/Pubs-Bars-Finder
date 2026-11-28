@@ -16,7 +16,8 @@ class PubsMapPresenter(
     private val view: PubsMapView,
     private val store: PubStore
 ) {
-    private var selectedPubId: Long? = null
+    var selectedPubId: Long? = null
+        private set
     private var hasZoomedToPubs = false
 
     fun onResume() {
@@ -28,6 +29,10 @@ class PubsMapPresenter(
         }
         showSelectedPub()
         Timber.i("Showing ${pubs.size} pubs on the map")
+    }
+
+    fun onRestoreState(selectedPubId: Long?) {
+        this.selectedPubId = selectedPubId
     }
 
     fun onMarkerClicked(pub: PubModel) {

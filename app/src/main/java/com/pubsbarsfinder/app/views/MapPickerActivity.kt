@@ -40,10 +40,17 @@ class MapPickerActivity : AppCompatActivity() {
         title = getString(R.string.screen_choose_location)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        selectedLocation = GeoPoint(
-            intent.getDoubleExtra(EXTRA_LATITUDE, DEFAULT_LATITUDE),
-            intent.getDoubleExtra(EXTRA_LONGITUDE, DEFAULT_LONGITUDE)
-        )
+        selectedLocation = if (savedInstanceState != null) {
+            GeoPoint(
+                savedInstanceState.getDouble(STATE_LATITUDE),
+                savedInstanceState.getDouble(STATE_LONGITUDE)
+            )
+        } else {
+            GeoPoint(
+                intent.getDoubleExtra(EXTRA_LATITUDE, DEFAULT_LATITUDE),
+                intent.getDoubleExtra(EXTRA_LONGITUDE, DEFAULT_LONGITUDE)
+            )
+        }
 
         setUpMap()
         binding.confirmLocationButton.setOnClickListener { returnLocation() }
@@ -124,6 +131,12 @@ class MapPickerActivity : AppCompatActivity() {
         return true
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putDouble(STATE_LATITUDE, selectedLocation.latitude)
+        outState.putDouble(STATE_LONGITUDE, selectedLocation.longitude)
+    }
+
     companion object {
         const val EXTRA_LATITUDE = "latitude"
         const val EXTRA_LONGITUDE = "longitude"
@@ -132,5 +145,8 @@ class MapPickerActivity : AppCompatActivity() {
         const val DEFAULT_LATITUDE = 52.258330
         const val DEFAULT_LONGITUDE = -7.111940
         const val DEFAULT_ZOOM = 16.0
+
+        private const val STATE_LATITUDE = "state_latitude"
+        private const val STATE_LONGITUDE = "state_longitude"
     }
 }

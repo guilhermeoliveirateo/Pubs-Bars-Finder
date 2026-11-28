@@ -46,6 +46,13 @@ class MainActivity : AppCompatActivity(), PubListView, PubListener {
 
         presenter = PubListPresenter(this, (application as MainApp).pubs)
 
+        savedInstanceState?.let { state ->
+            val amenities = state.getStringArrayList(STATE_AMENITIES).orEmpty()
+                .map { Amenity.valueOf(it) }
+                .toSet()
+            presenter.onRestoreState(state.getBoolean(STATE_FAVOURITES_ONLY), amenities)
+        }
+
         binding.pubList.layoutManager = LinearLayoutManager(this)
         binding.pubList.adapter = pubAdapter
 
@@ -158,5 +165,16 @@ class MainActivity : AppCompatActivity(), PubListView, PubListener {
 
     override fun openPubsMap() {
         startActivity(Intent(this, PubsMapActivity::class.java))
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_FAVOURITES_ONLY, presenter.favouritesOnly)
+        outState.putStringArrayList(STATE_AMENITIES, ArrayList(presenter.selectedAmenities.map { it.name }))
+    }
+
+    companion object {
+        private const val STATE_FAVOURITES_ONLY = "state_favourites_only"
+        private const val STATE_AMENITIES = "state_amenities"
     }
 }

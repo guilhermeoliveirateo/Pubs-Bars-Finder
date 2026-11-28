@@ -18,9 +18,9 @@
     <string name="content_description_remove_favourite">Remove from favourites</string>
     <string name="content_description_photo">Pub photo</string>
     <string name="filter_favourites_only">Favourites only</string>
-    <string name="hint_title_input">e.g. The Brazen Head</string>
+    <string name="hint_title_input">e.g. The Brazen Head (max 20 characters)</string>
     <string name="hint_search_pubs">Search pubs by title</string>
-    <string name="hint_description_input">What makes this place worth a visit?</string>
+    <string name="hint_description_input">What makes this place worth a visit? (max 100 characters)</string>
     <string name="hint_latitude_input">53.3448</string>
     <string name="hint_longitude_input">-6.2765</string>
     <string name="hint_coordinate_ranges">Latitude between -90 and 90, longitude between -180 and 180.</string>

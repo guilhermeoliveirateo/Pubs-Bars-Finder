@@ -22,8 +22,10 @@ class PubFormPresenter(
     pubId: Long?
 ) {
     private val existingPub: PubModel? = pubId?.let { store.findOne(it) }
-    private var imageUri: String? = existingPub?.imageUri
-    private var hasTriedToSave = false
+    var imageUri: String? = existingPub?.imageUri
+        private set
+    var hasTriedToSave = false
+        private set
 
     fun onCreate() {
         existingPub?.let { view.showPub(it) }
@@ -85,6 +87,12 @@ class PubFormPresenter(
             Timber.i("Updated pub: $updatedPub")
         }
         view.close()
+    }
+
+    fun onRestoreState(imageUri: String?, hasTriedToSave: Boolean) {
+        this.imageUri = imageUri
+        this.hasTriedToSave = hasTriedToSave
+        view.showPhoto(imageUri)
     }
 
     fun onCancelClicked() = view.close()
