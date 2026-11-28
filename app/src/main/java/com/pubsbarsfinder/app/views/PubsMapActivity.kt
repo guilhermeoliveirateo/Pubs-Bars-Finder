@@ -49,6 +49,12 @@ class PubsMapActivity : AppCompatActivity(), PubsMapView, PubListener {
         binding.map.setMultiTouchControls(true)
 
         presenter = PubsMapPresenter(this, (application as MainApp).pubs)
+
+        savedInstanceState?.let {
+            if (it.containsKey(STATE_SELECTED_PUB_ID)) {
+                presenter.onRestoreState(it.getLong(STATE_SELECTED_PUB_ID))
+            }
+        }
     }
 
     override fun onResume() {
@@ -141,5 +147,14 @@ class PubsMapActivity : AppCompatActivity(), PubsMapView, PubListener {
         val intent = Intent(this, PubDetailsActivity::class.java)
             .putExtra(PubFormActivity.EXTRA_PUB_ID, pubId)
         startActivity(intent)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        presenter.selectedPubId?.let { outState.putLong(STATE_SELECTED_PUB_ID, it) }
+    }
+
+    companion object {
+        private const val STATE_SELECTED_PUB_ID = "state_selected_pub_id"
     }
 }
