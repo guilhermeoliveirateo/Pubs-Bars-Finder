@@ -24,10 +24,17 @@ class PubListPresenter(
     private val store: PubStore
 ) {
     private var query = ""
-    private var favouritesOnly = false
-    private var selectedAmenities: Set<Amenity> = emptySet()
+    var favouritesOnly = false
+        private set
+    var selectedAmenities: Set<Amenity> = emptySet()
+        private set
 
     fun onResume() = refresh()
+
+    fun onRestoreState(favouritesOnly: Boolean, amenities: Set<Amenity>) {
+        this.favouritesOnly = favouritesOnly
+        selectedAmenities = amenities
+    }
 
     fun onSearchChanged(text: String) {
         query = text.trim()
