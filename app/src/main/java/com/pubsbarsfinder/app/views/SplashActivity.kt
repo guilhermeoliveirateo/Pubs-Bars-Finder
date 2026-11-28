@@ -22,13 +22,16 @@ class SplashActivity : AppCompatActivity() {
         enableEdgeToEdge()
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
+    }
 
+    override fun onResume() {
+        super.onResume()
         handler.postDelayed(openMainScreen, SPLASH_DELAY_MS)
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
+    override fun onPause() {
         handler.removeCallbacks(openMainScreen)
+        super.onPause()
     }
 
     companion object {
