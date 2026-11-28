@@ -89,12 +89,15 @@ docs/                          # UML class diagrams
 - **Resources:** all user-visible text is defined in `strings.xml`, colours are named by their role in `colors.xml`, and section titles, labels and buttons use shared styles, so every screen looks consistent.
 
 ![Model and persistence](docs/uml-model.png)
+
 *Model and persistence: the pub model, the store interface and its two implementations.*
 
 ![Architecture overview](docs/uml-overview.png)
+
 *Architecture overview: how the screens, view interfaces and presenters connect.*
 
 ![MVP: main screen in detail](docs/uml-mvp-main.png)
+
 *MVP in detail for the main screen. The other screens follow the same structure.*
 
 ## 🌿 Git workflow
