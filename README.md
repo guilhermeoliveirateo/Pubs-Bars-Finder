@@ -4,25 +4,25 @@ Pubs & Bars Finder is an Android app for discovering pubs and bars, helping user
 
 ## ✨ Features
 
-- Splash screen with the app's logo and name when the app starts
-- Add a pub with a title, description, photo, amenities, favourite status and coordinates
-- Input validation: a title is required, and coordinates must be within valid ranges (a comma is accepted as the decimal separator). After a first save attempt, errors update as each field is corrected
-- Add a photo to each pub from the device, with a preview, and change or remove it
-- Choose a pub's location on a map by tapping or dragging a marker (OpenStreetMap)
-- List all saved pubs as cards, showing the photo, description, formatted coordinates (for example 53.3448° N, 6.2765° W) and amenities
-- Mark pubs as favourites, from the list, the details screen or the form
-- Search pubs by title as you type, ignoring upper and lower case
-- Filter the pub list by favourites and amenities, together with the search, with the active filters shown below the search field
-- Empty-state messages when no pubs have been saved yet, or when no pubs match the search or filters
-- Tap a pub to see its details: photo, full description, amenities, coordinates and a map of its location
-- Edit, share and delete a pub from its details screen, with a confirmation before deleting
-- Share a pub through any app (messaging, email and so on), including a Google Maps link to its location
-- See all pubs on a map, and tap a marker to show that pub's card below the map
-- Delete all pubs at once, with a confirmation showing how many will be deleted
-- All pubs are saved to a JSON file, so they're kept when the app is closed
-- Amenities: live music, wheelchair accessible, sports on TV, pet friendly, beer garden and food served
-- Light and dark mode support, following the phone's theme
-- Console (CLI) menu with full CRUD operations, including amenities and favourites, for testing the data layer
+- Splash screen with the app's logo and name when the app starts.
+- Add a pub with a title, description, photo, amenities, favourite status and coordinates.
+- Input validation: a title is required, the title is limited to 20 characters and the description to 100, and coordinates must be within valid ranges (a comma is accepted as the decimal separator). After a first save attempt, errors update as each field is corrected.
+- Add a photo to each pub from the device, with a preview, and change or remove it.
+- Choose a pub's location on a map by tapping or dragging a marker (OpenStreetMap).
+- List all saved pubs as cards, showing the photo, description, formatted coordinates (for example 53.3448° N, 6.2765° W) and amenities.
+- Mark pubs as favourites, from the list, the details screen or the form.
+- Search pubs by title as you type, ignoring upper and lower case.
+- Filter the pub list by favourites and amenities, together with the search, with the active filters shown below the search field.
+- Empty-state messages when no pubs have been saved yet, or when no pubs match the search or filters.
+- Tap a pub to see its details: photo, full description, amenities, coordinates and a map of its location.
+- Edit, share and delete a pub from its details screen, with a confirmation before deleting.
+- Share a pub through any app (messaging, email and so on), including a Google Maps link to its location.
+- See all pubs on a map, and tap a marker to show that pub's card below the map.
+- Delete all pubs at once, with a confirmation showing how many will be deleted.
+- All pubs are saved to a JSON file, so they're kept when the app is closed.
+- Amenities: live music, wheelchair accessible, sports on TV, pet friendly, beer garden and food served.
+- Light and dark mode support, following the phone's theme.
+- Console (CLI) menu with full CRUD operations, including amenities and favourites, for testing the data layer.
 
 ## 🛠️ Tech stack
 
@@ -86,6 +86,8 @@ docs/                          # UML class diagrams
 - **List interactions:** the card reports taps through the `PubListener` interface, which keeps the adapter independent of the screens. The card's binding is shared through one function, so the list and the pubs map show exactly the same card.
 - **Maps:** the maps use OSMdroid with OpenStreetMap tiles, so no API key is needed. Every map screen handles the map's lifecycle (resume, pause, destroy and low memory) and shows the OpenStreetMap attribution.
 - **Dark mode:** colours are named by their role (such as `text_primary` or `accent`), with a second set of values in `values-night/colors.xml`. Android picks the right set automatically, so no layout or code needs to know which mode is active.
+- **Screen state:** each screen keeps what the user was doing when the phone is rotated, such as a photo just chosen, the active filters, the location picked on the map or the pub selected on the pubs map. The activities save it, and the presenters receive it back as plain values, so they still don't depend on Android.
+- **Accessibility:** every tappable icon has a 48dp touch area and a content description for TalkBack, and hints use a colour with enough contrast in light and dark mode.
 - **Resources:** all user-visible text is defined in `strings.xml`, colours are named by their role in `colors.xml`, and section titles, labels and buttons use shared styles, so every screen looks consistent.
 
 ![Model and persistence](docs/uml-model.png)
