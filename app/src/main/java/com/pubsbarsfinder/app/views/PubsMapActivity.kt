@@ -84,13 +84,9 @@ class PubsMapActivity : AppCompatActivity(), PubsMapView, PubListener {
         return true
     }
 
-    // PubListener: taps on the selected pub's card
-
     override fun onPubClick(pub: PubModel) = presenter.onCardClicked(pub)
 
     override fun onFavouriteClick(pub: PubModel) = presenter.onFavouriteClicked(pub)
-
-    // PubsMapView: what the presenter asks the screen to show or do
 
     override fun showMarkers(pubs: List<PubModel>) {
         binding.map.overlays.clear()
